@@ -11,4 +11,5 @@ inherit packagegroup
 RDEPENDS:${PN} = " \
     packagegroup-core-ssh-dropbear \
     pluto-usb-gadget \
+    fpga-reg \
     "
