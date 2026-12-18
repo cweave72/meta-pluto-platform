@@ -12,4 +12,7 @@ RDEPENDS:${PN} = " \
     packagegroup-core-ssh-dropbear \
     pluto-usb-gadget \
     fpga-reg \
+    pluto-bitstream \
+    kernel-module-zynq-remoteproc \
+    cpu1-hello \
     "

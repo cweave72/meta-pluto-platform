@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * ADALM-PLUTO Rev.B with a CPU1 program (AMP).
+ *
+ * The file adds two items to the ADI Rev.B device tree:
+ * - A no-map memory area for the CPU1 program. Linux does not use it.
+ * - A remoteproc node for the zynq-remoteproc module.
+ *
+ * The CPU1 program must link into the memory area (0x1f000000, 16 MB).
+ */
+#include "zynq-pluto-sdr-revb.dts"
+
+/ {
+	model = "Analog Devices PlutoSDR Rev.B (Z7010/AD9363) AMP";
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		cpu1_mem: cpu1@1f000000 {
+			reg = <0x1f000000 0x01000000>;
+			no-map;
+		};
+	};
+
+	remoteproc_cpu1: remoteproc-cpu1 {
+		compatible = "xlnx,zynq_remoteproc";
+		memory-region = <&cpu1_mem>;
+	};
+};

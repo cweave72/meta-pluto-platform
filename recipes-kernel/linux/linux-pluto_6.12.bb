@@ -9,6 +9,10 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
 KBRANCH = "xlnx/release/v6.12.y-2026r1"
 SRC_URI = "git://github.com/analogdevicesinc/linux.git;protocol=https;branch=${KBRANCH};name=machine"
+SRC_URI += " \
+    file://amp.cfg \
+    file://zynq-pluto-sdr-revb-amp.dts \
+    "
 SRCREV_machine = "b486fe824008ce25f56036b03d891063e6f233a8"
 
 # Must agree with VERSION.PATCHLEVEL.SUBLEVEL in the Makefile at SRCREV_machine.
@@ -25,3 +29,9 @@ KBUILD_DEFCONFIG = "zynq_pluto_defconfig"
 KCONFIG_MODE = "alldefconfig"
 
 COMPATIBLE_MACHINE = "^pluto$"
+
+# Put the project device trees into the kernel tree. KERNEL_DEVICETREE in
+# conf/machine/pluto.conf selects the DTBs that the build compiles.
+do_configure:prepend() {
+    install -m 0644 ${UNPACKDIR}/zynq-pluto-sdr-revb-amp.dts ${S}/arch/arm/boot/dts/xilinx/
+}
