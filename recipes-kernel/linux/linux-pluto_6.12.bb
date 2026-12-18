@@ -30,6 +30,12 @@ KCONFIG_MODE = "alldefconfig"
 
 COMPATIBLE_MACHINE = "^pluto$"
 
+# Kernel module packages depend on the kernel package. Its kernel-base
+# package recommends kernel-image, which puts the zImage into /boot of the
+# rootfs. u-boot boots the zImage in the FIT image. Do not put a second copy
+# into the initramfs (4.9 MB).
+RRECOMMENDS:${KERNEL_PACKAGE_NAME}-base = ""
+
 # Put the project device trees into the kernel tree. KERNEL_DEVICETREE in
 # conf/machine/pluto.conf selects the DTBs that the build compiles.
 do_configure:prepend() {
